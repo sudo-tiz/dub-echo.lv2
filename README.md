@@ -1,5 +1,7 @@
 # Dub Echo
 
+![Dub Echo in Carla](dub-echo_in_carla.png)
+
 Stereo LV2 dub delay for a send/return or insert. [Français](README.fr.md)
 
 ## Install
