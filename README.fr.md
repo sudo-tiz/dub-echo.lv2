@@ -1,8 +1,10 @@
+[English](README.md)
+
 # Dub Echo
 
-![Dub Echo dans Carla](dub-echo_in_carla.png)
+Délai stéréo LV2 pour le dub, en insertion ou en envoi/retour.
 
-Délai stéréo LV2 pour le dub, en insertion ou en envoi/retour. [English](README.md)
+![Dub Echo dans Carla](dub-echo_in_carla.png)
 
 ## Installation
 
