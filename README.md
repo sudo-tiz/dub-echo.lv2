@@ -31,10 +31,11 @@ Rescan plugins in your DAW and load **Dub Echo** on an audio track or effect ret
 - **Delay Time / Tempo Sync / Note Division** — free delay time or host-tempo sync
 - **Feedback** — repeat level; **Echo Throw** temporarily raises it while held
 - **Feedback High-Pass / Low-Pass** — shape the repeats
-- **Drive** — saturation in the feedback loop
+- **Drive** — adds saturation in the feedback loop; a soft ceiling keeps throws bounded
 - **Ping-Pong** — alternate repeats between left and right
 - **Dry / Wet** — defaults to 100% wet for send/return use
+- **Tempo Source / Tap Tempo** — use host tempo or tap a momentary button; **Detected BPM** reports the tapped tempo
 
-Tempo sync follows the host transport when available; otherwise it uses 120 BPM. Map **Echo Throw** to a momentary MIDI button.
+Tempo sync follows the selected source; host tempo defaults to 120 BPM when unavailable. Map **Echo Throw** and **Tap Tempo** to momentary MIDI buttons.
 
 Licensed under GPL-3.0-only. See [LICENSE](LICENSE).
