@@ -35,4 +35,8 @@ Rescan plugins and load Dub Echo on an audio track or effect return.
 
 Map **Echo Throw** and **Tap Tempo** to momentary MIDI buttons.
 
+### Presets
+
+Select **Classic Tape**, **Synced Dub**, **Ping Pong**, or **Short Slap** in the host (such as Carla or Ardour). Presets are 100% wet for send/return use; lower **Dry / Wet** for an insert. Synchronized presets use the host tempo.
+
 License: GPL-3.0-only. See [LICENSE](LICENSE).

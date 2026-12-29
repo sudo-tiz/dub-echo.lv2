@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-3.0-only
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:lv2-plugins:dub-echo:preset:classic-tape>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-echo> ;
+    rdfs:label "Classic Tape" ;
+    lv2:port
+        [ lv2:symbol "delay" ; pset:value "0.375"^^xsd:float ],
+        [ lv2:symbol "sync" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "division" ; pset:value "3"^^xsd:float ],
+        [ lv2:symbol "feedback" ; pset:value "55"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "4"^^xsd:float ],
+        [ lv2:symbol "hp" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "lp" ; pset:value "4500"^^xsd:float ],
+        [ lv2:symbol "ping_pong" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+
+<urn:lv2-plugins:dub-echo:preset:synced-dub>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-echo> ;
+    rdfs:label "Synced Dub" ;
+    lv2:port
+        [ lv2:symbol "delay" ; pset:value "0.375"^^xsd:float ],
+        [ lv2:symbol "sync" ; pset:value "1"^^xsd:float ],
+        [ lv2:symbol "division" ; pset:value "3"^^xsd:float ],
+        [ lv2:symbol "feedback" ; pset:value "65"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "3"^^xsd:float ],
+        [ lv2:symbol "hp" ; pset:value "120"^^xsd:float ],
+        [ lv2:symbol "lp" ; pset:value "5500"^^xsd:float ],
+        [ lv2:symbol "ping_pong" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+
+<urn:lv2-plugins:dub-echo:preset:ping-pong>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-echo> ;
+    rdfs:label "Ping Pong" ;
+    lv2:port
+        [ lv2:symbol "delay" ; pset:value "0.375"^^xsd:float ],
+        [ lv2:symbol "sync" ; pset:value "1"^^xsd:float ],
+        [ lv2:symbol "division" ; pset:value "1"^^xsd:float ],
+        [ lv2:symbol "feedback" ; pset:value "50"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "hp" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "lp" ; pset:value "7000"^^xsd:float ],
+        [ lv2:symbol "ping_pong" ; pset:value "1"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+
+<urn:lv2-plugins:dub-echo:preset:short-slap>
+    a pset:Preset ;
+    lv2:appliesTo <urn:lv2-plugins:dub-echo> ;
+    rdfs:label "Short Slap" ;
+    lv2:port
+        [ lv2:symbol "delay" ; pset:value "0.12"^^xsd:float ],
+        [ lv2:symbol "sync" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "division" ; pset:value "3"^^xsd:float ],
+        [ lv2:symbol "feedback" ; pset:value "20"^^xsd:float ],
+        [ lv2:symbol "drive" ; pset:value "2"^^xsd:float ],
+        [ lv2:symbol "hp" ; pset:value "120"^^xsd:float ],
+        [ lv2:symbol "lp" ; pset:value "6500"^^xsd:float ],
+        [ lv2:symbol "ping_pong" ; pset:value "0"^^xsd:float ],
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
+        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .

@@ -5,7 +5,7 @@ LV2DIR ?= $(HOME)/.lv2
 BUNDLE = build/dub-echo.lv2
 
 .PHONY: all check install clean
-all: $(BUNDLE)/dub_echo.so $(BUNDLE)/manifest.ttl $(BUNDLE)/dub-echo.ttl $(BUNDLE)/LICENSE
+all: $(BUNDLE)/dub_echo.so $(BUNDLE)/manifest.ttl $(BUNDLE)/dub-echo.ttl $(BUNDLE)/presets.ttl $(BUNDLE)/LICENSE
 
 $(BUNDLE):
 	mkdir -p $@
@@ -17,6 +17,9 @@ $(BUNDLE)/manifest.ttl: dub-echo.lv2/manifest.ttl | $(BUNDLE)
 	cp $< $@
 
 $(BUNDLE)/dub-echo.ttl: dub-echo.lv2/dub-echo.ttl | $(BUNDLE)
+	cp $< $@
+
+$(BUNDLE)/presets.ttl: dub-echo.lv2/presets.ttl | $(BUNDLE)
 	cp $< $@
 
 $(BUNDLE)/LICENSE: LICENSE | $(BUNDLE)

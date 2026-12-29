@@ -35,4 +35,8 @@ Actualiser les plugins et charger Dub Echo sur une piste audio ou un retour d’
 
 Associer **Echo Throw** et **Tap Tempo** à des boutons MIDI momentanés.
 
+### Presets
+
+Sélectionner **Classic Tape**, **Synced Dub**, **Ping Pong** ou **Short Slap** dans l’hôte (par exemple Carla ou Ardour). Les presets sont réglés à 100 % d’effet pour un envoi/retour ; diminuer **Dry / Wet** en insertion. Les presets synchronisés utilisent le tempo de l’hôte.
+
 Licence : GPL-3.0-only. Voir [LICENSE](LICENSE).
