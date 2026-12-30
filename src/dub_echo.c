@@ -32,8 +32,6 @@ enum {
   PORT_LP,
   PORT_PING_PONG,
   PORT_MIX,
-  PORT_TAP,
-  PORT_TEMPO_SOURCE,
   PORT_BPM_OUT
 };
 
@@ -64,8 +62,6 @@ typedef struct {
   const float* lp;
   const float* ping_pong;
   const float* mix;
-  const float* tap;
-  const float* tempo_source;
   float* bpm_out;
   float* delay_l;
   float* delay_r;
@@ -74,17 +70,8 @@ typedef struct {
   double sample_rate;
   float delay_samples;
   float bpm;
-  float host_bpm;
-  float tap_bpm;
   float beat_unit;
   float beats_per_bar;
-  float host_beat_unit;
-  float host_beats_per_bar;
-  uint64_t sample_clock;
-  uint64_t last_tap_sample;
-  bool has_last_tap;
-  bool has_tap;
-  bool tap_was_high;
   float feedback_smooth;
   float drive_smooth;
   float mix_smooth;
@@ -131,7 +118,7 @@ atom_number(const LV2_Atom* atom, const URIs* uris, float fallback)
 }
 
 static void
-update_transport_event(DubEcho* self, const LV2_Atom_Event* event, bool use_host_tempo)
+update_transport_event(DubEcho* self, const LV2_Atom_Event* event)
 {
   if (event->body.type != self->uris.object ||
       event->body.size < sizeof(LV2_Atom_Object_Body)) {
@@ -151,56 +138,17 @@ update_transport_event(DubEcho* self, const LV2_Atom_Event* event, bool use_host
                       self->uris.beats_per_bar, &beats_per_bar,
                       0);
 
-  const float new_bpm = atom_number(bpm, &self->uris, self->host_bpm);
-  const float new_unit = atom_number(beat_unit, &self->uris, self->host_beat_unit);
-  const float new_bar = atom_number(beats_per_bar, &self->uris, self->host_beats_per_bar);
+  const float new_bpm = atom_number(bpm, &self->uris, self->bpm);
+  const float new_unit = atom_number(beat_unit, &self->uris, self->beat_unit);
+  const float new_bar = atom_number(beats_per_bar, &self->uris, self->beats_per_bar);
   if (isfinite(new_bpm) && new_bpm >= 20.0f && new_bpm <= 400.0f) {
-    self->host_bpm = new_bpm;
+    self->bpm = new_bpm;
   }
   if (isfinite(new_unit) && new_unit >= 1.0f && new_unit <= 64.0f) {
-    self->host_beat_unit = new_unit;
+    self->beat_unit = new_unit;
   }
   if (isfinite(new_bar) && new_bar >= 1.0f && new_bar <= 32.0f) {
-    self->host_beats_per_bar = new_bar;
-  }
-  if (use_host_tempo) {
-    self->bpm = self->host_bpm;
-    self->beat_unit = self->host_beat_unit;
-    self->beats_per_bar = self->host_beats_per_bar;
-  }
-}
-
-static void
-record_tap(DubEcho* self, bool down)
-{
-  if (down && !self->tap_was_high) {
-    if (self->has_last_tap) {
-      const uint64_t interval = self->sample_clock - self->last_tap_sample;
-      const float bpm = interval ? (float)(60.0 * self->sample_rate / interval) : 0.0f;
-      if (bpm >= 30.0f && bpm <= 300.0f) {
-        self->tap_bpm = self->has_tap ? 0.75f * self->tap_bpm + 0.25f * bpm : bpm;
-        self->has_tap = true;
-      } else {
-        self->has_tap = false;
-      }
-    }
-    self->last_tap_sample = self->sample_clock;
-    self->has_last_tap = true;
-  }
-  self->tap_was_high = down;
-}
-
-static void
-select_tempo(DubEcho* self, bool tap_source)
-{
-  if (tap_source) {
-    self->bpm = self->has_tap ? self->tap_bpm : 120.0f;
-    self->beat_unit = 4.0f;
-    self->beats_per_bar = 4.0f;
-  } else {
-    self->bpm = self->host_bpm;
-    self->beat_unit = self->host_beat_unit;
-    self->beats_per_bar = self->host_beats_per_bar;
+    self->beats_per_bar = new_bar;
   }
 }
 
@@ -313,9 +261,9 @@ instantiate(const LV2_Descriptor* descriptor, double rate, const char* path,
     return NULL;
   }
   self->sample_rate = rate;
-  self->bpm = self->host_bpm = self->tap_bpm = 120.0f;
-  self->beat_unit = self->host_beat_unit = 4.0f;
-  self->beats_per_bar = self->host_beats_per_bar = 4.0f;
+  self->bpm = 120.0f;
+  self->beat_unit = 4.0f;
+  self->beats_per_bar = 4.0f;
   self->delay_size = (uint32_t)ceil(rate * MAX_DELAY_SECONDS) + 2;
   self->delay_l = (float*)calloc(self->delay_size, sizeof(float));
   self->delay_r = (float*)calloc(self->delay_size, sizeof(float));
@@ -364,8 +312,6 @@ connect_port(LV2_Handle instance, uint32_t port, void* data)
   case PORT_LP: self->lp = (const float*)data; break;
   case PORT_PING_PONG: self->ping_pong = (const float*)data; break;
   case PORT_MIX: self->mix = (const float*)data; break;
-  case PORT_TAP: self->tap = (const float*)data; break;
-  case PORT_TEMPO_SOURCE: self->tempo_source = (const float*)data; break;
   case PORT_BPM_OUT: self->bpm_out = (float*)data; break;
   }
 }
@@ -377,8 +323,6 @@ activate(LV2_Handle instance)
   memset(self->delay_l, 0, self->delay_size * sizeof(float));
   memset(self->delay_r, 0, self->delay_size * sizeof(float));
   self->write_pos = 0;
-  self->sample_clock = self->last_tap_sample = 0;
-  self->has_last_tap = self->has_tap = self->tap_was_high = false;
   self->hp_l_state = self->hp_r_state = 0.0f;
   self->lp_l_state = self->lp_r_state = 0.0f;
   self->feedback_smooth = 0.55f;
@@ -394,9 +338,6 @@ run(LV2_Handle instance, uint32_t n_samples)
     return;
   }
 
-  const bool tap_source = control(self->tempo_source, 0.0f, 0.0f, 1.0f) >= 0.5f;
-  record_tap(self, control(self->tap, 0.0f, 0.0f, 1.0f) >= 0.5f);
-  select_tempo(self, tap_source);
   const float free_time = control(self->delay, 0.375f, 0.02f, MAX_DELAY_SECONDS);
   const bool sync = control(self->sync, 0.0f, 0.0f, 1.0f) >= 0.5f;
   const int division = (int)control(self->division, 3.0f, 0.0f, 9.0f);
@@ -428,7 +369,7 @@ run(LV2_Handle instance, uint32_t n_samples)
       const float target_delay = fminf(MAX_DELAY_SECONDS,
           fmaxf(0.02f, delay_time(self, sync, division, free_time))) * (float)self->sample_rate;
       render(self, cursor, frame, target_delay, &params);
-      update_transport_event(self, event, !tap_source);
+      update_transport_event(self, event);
       cursor = frame;
     }
   }
@@ -439,7 +380,6 @@ run(LV2_Handle instance, uint32_t n_samples)
   if (self->bpm_out) {
     *self->bpm_out = self->bpm;
   }
-  self->sample_clock += n_samples;
 }
 
 static void

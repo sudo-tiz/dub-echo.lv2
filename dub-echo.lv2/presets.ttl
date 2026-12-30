@@ -17,8 +17,7 @@
         [ lv2:symbol "hp" ; pset:value "100"^^xsd:float ],
         [ lv2:symbol "lp" ; pset:value "4500"^^xsd:float ],
         [ lv2:symbol "ping_pong" ; pset:value "0"^^xsd:float ],
-        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
-        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ] .
 
 <urn:lv2-plugins:dub-echo:preset:synced-dub>
     a pset:Preset ;
@@ -33,8 +32,7 @@
         [ lv2:symbol "hp" ; pset:value "120"^^xsd:float ],
         [ lv2:symbol "lp" ; pset:value "5500"^^xsd:float ],
         [ lv2:symbol "ping_pong" ; pset:value "0"^^xsd:float ],
-        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
-        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ] .
 
 <urn:lv2-plugins:dub-echo:preset:ping-pong>
     a pset:Preset ;
@@ -49,8 +47,7 @@
         [ lv2:symbol "hp" ; pset:value "100"^^xsd:float ],
         [ lv2:symbol "lp" ; pset:value "7000"^^xsd:float ],
         [ lv2:symbol "ping_pong" ; pset:value "1"^^xsd:float ],
-        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
-        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ] .
 
 <urn:lv2-plugins:dub-echo:preset:short-slap>
     a pset:Preset ;
@@ -65,5 +62,4 @@
         [ lv2:symbol "hp" ; pset:value "120"^^xsd:float ],
         [ lv2:symbol "lp" ; pset:value "6500"^^xsd:float ],
         [ lv2:symbol "ping_pong" ; pset:value "0"^^xsd:float ],
-        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ],
-        [ lv2:symbol "tempo_source" ; pset:value "0"^^xsd:float ] .
+        [ lv2:symbol "mix" ; pset:value "100"^^xsd:float ] .

@@ -4,8 +4,6 @@
 
 Délai stéréo LV2 pour le dub, en insertion ou en envoi/retour.
 
-![Dub Echo dans Carla](dub-echo_in_carla.png)
-
 ## Installation
 
 Télécharger `dub-echo-lv2-linux-x86_64.tar.gz` depuis GitHub Releases, puis l’extraire :
@@ -27,13 +25,13 @@ Actualiser les plugins et charger Dub Echo sur une piste audio ou un retour d’
 ## Commandes
 
 - **Delay Time / Tempo Sync / Note Division** : délai libre ou synchronisé.
-- **Tempo Source / Tap Tempo** : sélection du tempo de l’hôte ou du tempo tapé ; **Detected BPM** affiche le tempo sélectionné. Activer **Tempo Sync** pour l’utiliser. Le tempo par défaut est de 120 BPM.
+- **Detected BPM** affiche le tempo de l’hôte. Activer **Tempo Sync** pour l’utiliser. Si l’hôte ne fournit pas de tempo, le tempo par défaut est de 120 BPM.
 - **Feedback / Echo Throw** : niveau des répétitions et augmentation temporaire tant que la commande est maintenue.
 - **Feedback High-Pass / Low-Pass / Drive** : filtrage et saturation de la boucle de feedback.
 - **Ping-Pong** : alternance des répétitions entre les canaux.
 - **Dry / Wet** : réglé à 100 % d’effet par défaut pour un usage en envoi/retour.
 
-Associer **Echo Throw** et **Tap Tempo** à des boutons MIDI momentanés.
+Associer **Echo Throw** à un bouton MIDI momentané.
 
 ### Presets
 

@@ -43,9 +43,9 @@ int
 main(void)
 {
   DubEcho timing = {
-    .bpm = 120.0f, .host_bpm = 120.0f,
-    .beat_unit = 4.0f, .host_beat_unit = 4.0f,
-    .beats_per_bar = 4.0f, .host_beats_per_bar = 4.0f
+    .bpm = 120.0f,
+    .beat_unit = 4.0f,
+    .beats_per_bar = 4.0f
   };
   assert(fabsf(delay_time(&timing, true, 3, 0.0f) - 0.5f) < 0.001f);
   assert(fabsf(delay_time(&timing, true, 4, 0.0f) - 0.75f) < 0.001f);
@@ -65,19 +65,9 @@ main(void)
   tempo.bpm_property.value.type = timing.uris.atom_float;
   tempo.bpm_property.value.size = sizeof(float);
   tempo.bpm_value = 90.0f;
-  update_transport_event(&timing, &tempo.event, true);
+  update_transport_event(&timing, &tempo.event);
   assert(fabsf(timing.bpm - 90.0f) < 0.001f);
   assert(fabsf(delay_time(&timing, true, 3, 0.0f) - 60.0f / 90.0f) < 0.001f);
-
-  DubEcho tapped = {.sample_rate = 48000.0};
-  record_tap(&tapped, true);
-  tapped.sample_clock = 100;
-  record_tap(&tapped, false);
-  tapped.sample_clock = 24000;
-  record_tap(&tapped, true);
-  assert(tapped.has_tap && fabsf(tapped.tap_bpm - 120.0f) < 0.01f);
-  select_tempo(&tapped, true);
-  assert(fabsf(delay_time(&tapped, true, 3, 0.0f) - 0.5f) < 0.001f);
 
   LV2_URID_Map map = {NULL, map_uri};
   LV2_Feature map_feature = {LV2_URID__map, &map};
@@ -92,7 +82,7 @@ main(void)
   float delay = 0.02f, sync = 0.0f, division = 3.0f;
   float feedback = 55.0f, throw_echo = 0.0f, drive = 0.0f;
   float hp = 20.0f, lp = 18000.0f, ping_pong = 0.0f, mix = 100.0f;
-  float tap = 0.0f, tempo_source = 1.0f, bpm_out = 0.0f;
+  float bpm_out = 0.0f;
   float in_l[256], in_r[256], out_l[256], out_r[256];
   descriptor->connect_port(instance, PORT_IN_L, in_l);
   descriptor->connect_port(instance, PORT_IN_R, in_r);
@@ -101,8 +91,6 @@ main(void)
   descriptor->connect_port(instance, PORT_TIME, &time);
   connect_controls(descriptor, instance, &delay, &sync, &division, &feedback,
                    &throw_echo, &drive, &hp, &lp, &ping_pong, &mix);
-  descriptor->connect_port(instance, PORT_TAP, &tap);
-  descriptor->connect_port(instance, PORT_TEMPO_SOURCE, &tempo_source);
   descriptor->connect_port(instance, PORT_BPM_OUT, &bpm_out);
 
   descriptor->activate(instance);
@@ -144,6 +132,19 @@ main(void)
   }
   assert(peak <= 1.0f);
   assert(fabsf(bpm_out - 120.0f) < 0.001f);
+
+  struct {
+    LV2_Atom_Sequence sequence;
+    TempoEvent event;
+  } host_time = {
+    {{sizeof(LV2_Atom_Sequence_Body) + sizeof(TempoEvent), 1}, {0, 0}},
+    tempo
+  };
+  sync = 1.0f;
+  descriptor->connect_port(instance, PORT_TIME, &host_time.sequence);
+  descriptor->run(instance, 256);
+  assert(fabsf(bpm_out - 90.0f) < 0.001f);
+  assert(fabsf(((DubEcho*)instance)->delay_samples - 48000.0f * 60.0f / 90.0f) < 1.0f);
 
   descriptor->cleanup(instance);
   return 0;
